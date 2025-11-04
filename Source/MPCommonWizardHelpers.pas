@@ -220,7 +220,7 @@ type
     function GetAuthor: string;
     function GetComment: string; virtual;
     function GetPage: string; virtual;
-    function GetGlyph: THandle;
+    function GetGlyph: TIcon;
 
     // IOTARepositoryWizard60
     function GetDesigner: string;
@@ -672,10 +672,7 @@ begin
   Result := FState
 end;
 
-function TCommonWizardNotifierObject.GetGlyph: THandle;
-begin
-  Result := LoadIcon(hInstance, PWideChar(GetGlyphResourceID));
-end;
+function TCommonWizardNotifierObject.GetGlyph: TIcon; begin Result := TIcon.Create; Result.Handle := LoadIcon(hInstance, PWideChar(GetGlyphResourceID)); end;
 
 function TCommonWizardNotifierObject.GetDesigner: string;
 begin
